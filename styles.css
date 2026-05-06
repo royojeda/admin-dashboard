@@ -5,6 +5,7 @@
   padding: 0;
   /* outline: 1px solid black; */
   font-family: 'Anek Latin', sans-serif;
+  /* Light mode colors (default) */
   --color-1: #eef2ff;
   --color-2: #e0e7ff;
   --color-3: #c7d2fe;
@@ -15,7 +16,26 @@
   --color-8: #4338ca;
   --color-9: #3730a3;
   --color-10: #312e81;
+  --text-primary: #1e1b4b;
+  --text-secondary: #4338ca;
   --shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
+}
+
+/* Dark mode colors */
+[data-theme="dark"] {
+  --color-1: #1e1b4b;
+  --color-2: #312e81;
+  --color-3: #3730a3;
+  --color-4: #4338ca;
+  --color-5: #4f46e5;
+  --color-6: #6366f1;
+  --color-7: #818cf8;
+  --color-8: #a5b4fc;
+  --color-9: #c7d2fe;
+  --color-10: #e0e7ff;
+  --text-primary: #e0e7ff;
+  --text-secondary: #a5b4fc;
+  --shadow: rgba(0, 0, 0, 0.4) 2.4px 2.4px 3.2px;
 }
 
 button {
@@ -115,6 +135,26 @@ body {
   background-color: var(--color-2);
 }
 
+.theme-toggle {
+  padding: 10px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-2);
+}
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--text-primary);
+}
+
 .user-info img {
   height: 40px;
 }
@@ -122,6 +162,7 @@ body {
 .user-info p {
   font-size: 1.3rem;
   font-weight: 500;
+  color: var(--text-primary);
 }
 
 .header .lower {
@@ -158,6 +199,7 @@ body {
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 15px;
+  color: var(--text-primary);
 }
 
 .greetings img {
@@ -172,6 +214,7 @@ body {
 .username {
   font-size: 1.5rem;
   font-weight: bold;
+  color: var(--text-primary);
 }
 
 .sidebar {
@@ -278,6 +321,7 @@ body {
 .projects .title {
   font-size: 1.25rem;
   font-weight: bold;
+  color: var(--text-primary);
 }
 
 .projects .cards {
@@ -314,6 +358,7 @@ body {
 .content .subject {
   font-size: 1.1rem;
   font-weight: bold;
+  color: var(--text-primary);
 }
 
 .content .buttons {
@@ -347,6 +392,7 @@ body {
 .trending > p {
   font-size: 1.25rem;
   font-weight: bold;
+  color: var(--text-primary);
 }
 
 .users {
@@ -376,7 +422,7 @@ body {
 
 .users a p {
   font-size: 1rem;
-  color: black;
+  color: var(--text-primary);
 }
 
 .users a p:last-child {
@@ -392,6 +438,7 @@ body {
 .announcements .title {
   font-size: 1.25rem;
   font-weight: bold;
+  color: var(--text-primary);
 }
 
 .announcements .outer {
@@ -430,7 +477,7 @@ body {
 }
 
 .item a {
-  color: black;
+  color: var(--text-primary);
   justify-self: start;
   align-self: end;
   font-size: 1.1rem;
