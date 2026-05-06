@@ -21,6 +21,10 @@
       </div>
 
       <div class="user-info">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <img src="assets/moon.svg" alt="" id="theme-icon">
+        </button>
+
         <button type="button">
           <img src="assets/notification.svg" alt="">
         </button>
@@ -413,5 +417,33 @@
       </div>
     </div>
   </div>
+
+  <script>
+    // Dark mode toggle functionality
+    (function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const html = document.documentElement;
+
+      // Check for saved theme preference or default to light mode
+      const currentTheme = localStorage.getItem('theme') || 'light';
+      html.setAttribute('data-theme', currentTheme);
+      updateIcon(currentTheme);
+
+      themeToggle.addEventListener('click', function() {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateIcon(newTheme);
+      });
+
+      function updateIcon(theme) {
+        // Update icon based on current theme (show sun in dark mode, moon in light mode)
+        themeIcon.src = theme === 'dark' ? 'assets/sun.svg' : 'assets/moon.svg';
+      }
+    })();
+  </script>
 </body>
 </html>
